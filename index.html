@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CineFlix - Watch Movies & Shows</title>
 
-
     <!-- Adsterra Popunder Code -->
     <script src="https://pl29631122.effectivecpmnetwork.com/5b/e2/22/5be222c0dd7234c50c795ca376570dfe.js"></script>
-
 
     <style>
         * {
@@ -18,16 +16,18 @@
             font-family: 'Segoe UI', Roboto, sans-serif;
         }
 
-
         body {
-            background-color: #0d0f12;
+            /* Sci-Fi Deep Space Glowing Background Effect */
+            background: radial-gradient(circle at 50% 0%, #111726 0%, #07090e 70%);
+            background-color: #07090e;
             color: #ffffff;
+            min-height: 100vh;
         }
-
 
         /* Navbar */
         header {
-            background-color: #161920;
+            background-color: rgba(22, 25, 32, 0.95);
+            backdrop-filter: blur(10px);
             padding: 15px 5%;
             display: flex;
             align-items: center;
@@ -35,9 +35,9 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+            border-bottom: 1px solid rgba(245, 197, 24, 0.1);
         }
-
 
         .logo {
             font-size: 24px;
@@ -47,33 +47,37 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            text-shadow: 0 0 10px rgba(245, 197, 24, 0.3);
         }
-
 
         .logo span {
             background: #f5c518;
             color: #000;
             padding: 2px 8px;
             border-radius: 4px;
+            box-shadow: 0 0 10px rgba(245, 197, 24, 0.5);
         }
-
 
         .search-bar {
             width: 40%;
             display: flex;
         }
 
-
         .search-bar input {
             width: 100%;
             padding: 10px 15px;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: none;
             border-radius: 4px 0 0 4px;
             outline: none;
-            background: #252934;
+            background: #1c202c;
             color: #fff;
+            transition: 0.3s;
         }
 
+        .search-bar input:focus {
+            border-color: #f5c518;
+        }
 
         .search-bar button {
             padding: 10px 18px;
@@ -83,8 +87,12 @@
             font-weight: bold;
             cursor: pointer;
             border-radius: 0 4px 4px 0;
+            transition: 0.3s;
         }
 
+        .search-bar button:hover {
+            background-color: #e0b20b;
+        }
 
         /* Ad Slot Styling */
         .ad-container {
@@ -97,159 +105,206 @@
             align-items: center;
         }
 
-
-        /* Hero Banner */
+        /* Hero Banner with Futuristic Sci-Fi Scene Background */
         .hero {
-            background: linear-gradient(to right, rgba(13, 15, 18, 0.95), rgba(13, 15, 18, 0.4)), 
-                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=80') center/cover;
-            height: 380px;
+            background: linear-gradient(to right, rgba(7, 9, 14, 0.98), rgba(7, 9, 14, 0.5)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 420px;
             display: flex;
             align-items: center;
             padding: 0 5%;
-            margin-bottom: 25px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+            position: relative;
         }
 
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, #07090e, transparent);
+        }
 
         .hero-content {
-            max-width: 550px;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
         }
 
+        .hero-tag {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0, 212, 255, 0.4);
+        }
 
         .hero-content h1 {
-            font-size: 38px;
+            font-size: 42px;
             margin-bottom: 12px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
-
 
         .hero-content p {
-            font-size: 14px;
-            color: #bbbbbb;
-            margin-bottom: 20px;
+            font-size: 15px;
+            color: #cccccc;
+            margin-bottom: 25px;
             line-height: 1.6;
         }
-
 
         .btn-watch {
             display: inline-block;
             background-color: #f5c518;
             color: #000;
-            padding: 12px 28px;
+            padding: 14px 32px;
             font-weight: bold;
             border-radius: 6px;
             text-decoration: none;
             transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(245, 197, 24, 0.3);
         }
-
 
         .btn-watch:hover {
             background-color: #e0b20b;
+            transform: translateY(-2px);
         }
-
 
         /* Main Container */
         .container {
             padding: 0 5%;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
-
 
         .section-title {
-            font-size: 22px;
-            margin-bottom: 20px;
+            font-size: 24px;
+            margin-bottom: 25px;
             border-left: 4px solid #f5c518;
             padding-left: 12px;
+            letter-spacing: 0.5px;
         }
-
 
         /* Movie Grid */
         .movie-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
         }
 
-
         .movie-card {
-            background-color: #161920;
-            border-radius: 8px;
+            background-color: #12151e;
+            border-radius: 10px;
             overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             text-decoration: none;
             color: #ffffff;
             display: flex;
             flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
         }
-
 
         .movie-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.4);
         }
 
+        .poster-wrapper {
+            position: relative;
+            width: 100%;
+            height: 290px;
+            overflow: hidden;
+        }
 
         .poster {
             width: 100%;
-            height: 260px;
+            height: 100%;
             object-fit: cover;
+            transition: 0.5s;
         }
 
+        .movie-card:hover .poster {
+            transform: scale(1.08);
+        }
+
+        .year-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #f5c518;
+            padding: 3px 7px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            border: 1px solid rgba(245, 197, 24, 0.4);
+        }
 
         .movie-info {
-            padding: 12px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
             justify-content: space-between;
+            background: linear-gradient(to top, #12151e, #161a25);
         }
 
-
         .movie-title {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: bold;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-
         .rating {
             color: #f5c518;
             font-size: 13px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
-
 
         .btn-card {
-            background: #252934;
+            background: #1c2130;
             color: #f5c518;
             text-align: center;
-            padding: 8px;
-            border-radius: 4px;
+            padding: 10px;
+            border-radius: 6px;
             font-size: 13px;
             font-weight: bold;
-            border: 1px solid #f5c518;
+            border: 1px solid rgba(245, 197, 24, 0.5);
             transition: 0.2s;
         }
-
 
         .movie-card:hover .btn-card {
             background: #f5c518;
             color: #000;
+            box-shadow: 0 0 10px rgba(245, 197, 24, 0.4);
         }
-
 
         footer {
             text-align: center;
-            padding: 25px;
-            background-color: #161920;
-            color: #777;
+            padding: 30px;
+            background-color: #0a0c12;
+            color: #666;
             font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.02);
         }
     </style>
 </head>
 <body>
-
 
     <!-- Header -->
     <header>
@@ -259,7 +314,6 @@
             <button onclick="window.open('https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa', '_blank')">Search</button>
         </div>
     </header>
-
 
     <!-- Top Banner Ad -->
     <div class="ad-container">
@@ -275,105 +329,204 @@
         <script src="https://www.highperformanceformat.com/3ab87b3cb3853b180369b4295eaed0f0/invoke.js"></script>
     </div>
 
-
-    <!-- Featured Movie Hero Section -->
+    <!-- Featured Movie Hero Section (Project Hail Mary - Sci-Fi Hit of 2026) -->
     <div class="hero">
         <div class="hero-content">
-            <h1>Oppenheimer (2023)</h1>
-            <p>The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during WWII.</p>
+            <div class="hero-tag">Trending Sci-Fi</div>
+            <h1>Project Hail Mary (2026)</h1>
+            <p>An astronaut wakes up from a coma with amnesia and discovers he is the sole survivor of a desperate mission to save humanity from an extinction-level solar crisis. Alone in deep space, he must use science and survival instincts to complete the task.</p>
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="btn-watch">▶ Stream Free Now</a>
         </div>
     </div>
 
-
     <!-- Main Movie List -->
     <div class="container">
-        <h2 class="section-title">Trending Movies</h2>
+        <h2 class="section-title">Best Movies of 2026</h2>
         
         <div class="movie-grid">
 
-
-            <!-- Movie 1 -->
+            <!-- Movie 1: Project Hail Mary -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=80" alt="The Dark Knight">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80" alt="Project Hail Mary">
+                </div>
                 <div class="movie-info">
                     <div>
-                        <div class="rating">★ 9.0 / 10</div>
-                        <div class="movie-title">The Dark Knight</div>
+                        <div class="rating">★ 9.1 / 10</div>
+                        <div class="movie-title">Project Hail Mary</div>
                     </div>
                     <div class="btn-card">▶ Watch Movie</div>
                 </div>
             </a>
 
-
-            <!-- Movie 2 -->
+            <!-- Movie 2: Avatar 3 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80" alt="Inception">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=500&q=80" alt="Avatar: Fire and Ash">
+                </div>
                 <div class="movie-info">
                     <div>
-                        <div class="rating">★ 8.8 / 10</div>
-                        <div class="movie-title">Inception</div>
+                        <div class="rating">★ 8.9 / 10</div>
+                        <div class="movie-title">Avatar: Fire and Ash</div>
                     </div>
                     <div class="btn-card">▶ Watch Movie</div>
                 </div>
             </a>
 
-
-            <!-- Movie 3 -->
+            <!-- Movie 3: The Mandalorian and Grogu -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?auto=format&fit=crop&w=500&q=80" alt="Interstellar">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1608889174637-3c99800e17d1?auto=format&fit=crop&w=500&q=80" alt="The Mandalorian & Grogu">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.7 / 10</div>
-                        <div class="movie-title">Interstellar</div>
+                        <div class="movie-title">Mandalorian & Grogu</div>
                     </div>
                     <div class="btn-card">▶ Watch Movie</div>
                 </div>
             </a>
 
-
-            <!-- Movie 4 -->
+            <!-- Movie 4: Backrooms -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=500&q=80" alt="Avengers">
-                <div class="movie-info">
-                    <div>
-                        <div class="rating">★ 8.4 / 10</div>
-                        <div class="movie-title">Avengers: Endgame</div>
-                    </div>
-                    <div class="btn-card">▶ Watch Movie</div>
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?auto=format&fit=crop&w=500&q=80" alt="Backrooms">
                 </div>
-            </a>
-
-
-            <!-- Movie 5 -->
-            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=500&q=80" alt="Gladiator">
-                <div class="movie-info">
-                    <div>
-                        <div class="rating">★ 8.5 / 10</div>
-                        <div class="movie-title">Gladiator</div>
-                    </div>
-                    <div class="btn-card">▶ Watch Movie</div>
-                </div>
-            </a>
-
-
-            <!-- Movie 6 -->
-            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=500&q=80" alt="Dune">
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.6 / 10</div>
-                        <div class="movie-title">Dune: Part Two</div>
+                        <div class="movie-title">Backrooms</div>
                     </div>
                     <div class="btn-card">▶ Watch Movie</div>
                 </div>
             </a>
 
+            <!-- Movie 5: Disclosure Day -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=500&q=80" alt="Disclosure Day">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.8 / 10</div>
+                        <div class="movie-title">Disclosure Day</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 6: Super Mario Galaxy -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1566241477600-ac026ad43874?auto=format&fit=crop&w=500&q=80" alt="Super Mario Galaxy">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.5 / 10</div>
+                        <div class="movie-title">Super Mario Galaxy</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 7: Michael -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" alt="Michael">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 9.0 / 10</div>
+                        <div class="movie-title">Michael (Biopic)</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 8: Mercy -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&w=500&q=80" alt="Mercy">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.2 / 10</div>
+                        <div class="movie-title">Mercy (AI Sci-Fi)</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 9: Toy Story 5 -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=500&q=80" alt="Toy Story 5">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.4 / 10</div>
+                        <div class="movie-title">Toy Story 5</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 10: The End of Oak Street -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=500&q=80" alt="The End of Oak Street">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.3 / 10</div>
+                        <div class="movie-title">The End of Oak Street</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 11: Iron Lung -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?auto=format&fit=crop&w=500&q=80" alt="Iron Lung">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.1 / 10</div>
+                        <div class="movie-title">Iron Lung</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
+
+            <!-- Movie 12: Obsession -->
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
+                <div class="poster-wrapper">
+                    <span class="year-badge">2026</span>
+                    <img class="poster" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=500&q=80" alt="Obsession">
+                </div>
+                <div class="movie-info">
+                    <div>
+                        <div class="rating">★ 8.5 / 10</div>
+                        <div class="movie-title">Obsession</div>
+                    </div>
+                    <div class="btn-card">▶ Watch Movie</div>
+                </div>
+            </a>
 
         </div>
     </div>
-
 
     <!-- Bottom Banner Ad -->
     <div class="ad-container">
@@ -389,12 +542,10 @@
         <script src="https://www.highperformanceformat.com/3ab87b3cb3853b180369b4295eaed0f0/invoke.js"></script>
     </div>
 
-
     <!-- Footer -->
     <footer>
         <p>&copy; 2026 CineFlix. Stream High Quality HD Movies Free.</p>
     </footer>
-
 
 </body>
 </html>
