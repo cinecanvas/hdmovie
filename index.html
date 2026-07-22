@@ -11,15 +11,16 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
         }
         body {
-            background-color: #0d0f12;
+            background-color: #0b0c0f;
             color: #ffffff;
         }
         /* Navbar */
         header {
-            background-color: #161920;
+            background: rgba(22, 25, 32, 0.95);
+            backdrop-filter: blur(10px);
             padding: 15px 5%;
             display: flex;
             align-items: center;
@@ -27,16 +28,18 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
         }
         .logo {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 800;
             color: #f5c518;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 6px;
+            letter-spacing: -0.5px;
         }
         .logo span {
             background: #f5c518;
@@ -50,21 +53,26 @@
         }
         .search-bar input {
             width: 100%;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px 0 0 4px;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px 0 0 6px;
             outline: none;
-            background: #252934;
+            background: #181b22;
             color: #fff;
+            font-size: 14px;
         }
         .search-bar button {
-            padding: 10px 18px;
+            padding: 12px 20px;
             border: none;
             background: #f5c518;
             color: #000;
             font-weight: bold;
             cursor: pointer;
-            border-radius: 0 4px 4px 0;
+            border-radius: 0 6px 6px 0;
+            transition: 0.2s;
+        }
+        .search-bar button:hover {
+            background: #e0b20b;
         }
         /* Ad Slot Styling */
         .ad-container {
@@ -76,119 +84,158 @@
             justify-content: center;
             align-items: center;
         }
-        /* Hero Banner */
+        /* Hero Banner - JustWatch Cinematic Style */
         .hero {
-            background: linear-gradient(to right, rgba(13, 15, 18, 0.95) 20%, rgba(13, 15, 18, 0.4)),
-                        url('https://image.tmdb.org/t/p/original/fm6K8OfiA32SogupB212w69apzI.jpg') center/cover;
-            height: 380px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(11, 12, 15, 0.2) 0%, rgba(11, 12, 15, 0.95) 100%),
+                        linear-gradient(90deg, rgba(11, 12, 15, 0.98) 25%, rgba(11, 12, 15, 0.2) 100%),
+                        url('https://image.tmdb.org/t/p/original/fm6K8OfiA32SogupB212w69apzI.jpg') center 20%/cover no-repeat;
+            height: 420px;
             display: flex;
             align-items: center;
             padding: 0 5%;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
         }
         .hero-content {
-            max-width: 550px;
+            max-width: 580px;
+            z-index: 2;
         }
         .hero-content h1 {
-            font-size: 38px;
+            font-size: 42px;
+            font-weight: 800;
             margin-bottom: 12px;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
         .hero-content p {
-            font-size: 14px;
-            color: #bbbbbb;
-            margin-bottom: 20px;
+            font-size: 15px;
+            color: #d1d5db;
+            margin-bottom: 24px;
             line-height: 1.6;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.8);
         }
         .btn-watch {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             background-color: #f5c518;
             color: #000;
-            padding: 12px 28px;
+            padding: 14px 32px;
             font-weight: bold;
-            border-radius: 6px;
+            font-size: 15px;
+            border-radius: 8px;
             text-decoration: none;
-            transition: 0.3s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 197, 24, 0.3);
         }
         .btn-watch:hover {
-            background-color: #e0b20b;
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
         }
         /* Main Container */
         .container {
             padding: 0 5%;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
         .section-title {
-            font-size: 22px;
+            font-size: 24px;
+            font-weight: 700;
             margin-bottom: 20px;
             border-left: 4px solid #f5c518;
             padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        /* Movie Grid */
+        /* JustWatch Style Movie Grid */
         .movie-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 20px;
+            gap: 22px;
         }
         .movie-card {
-            background-color: #161920;
-            border-radius: 8px;
+            background-color: #14171d;
+            border-radius: 10px;
             overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
             text-decoration: none;
             color: #ffffff;
             display: flex;
             flex-direction: column;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
         }
         .movie-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.8);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.9), 0 0 15px rgba(245, 197, 24, 0.15);
+            border-color: rgba(245, 197, 24, 0.4);
+        }
+        .poster-wrapper {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            overflow: hidden;
+            background: #1d212a;
         }
         .poster {
             width: 100%;
-            height: 260px;
+            height: 100%;
             object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .movie-card:hover .poster {
+            transform: scale(1.05);
         }
         .movie-info {
-            padding: 12px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
             justify-content: space-between;
+            background: linear-gradient(180deg, #14171d 0%, #0d0e12 100%);
         }
         .movie-title {
             font-size: 15px;
-            font-weight: bold;
+            font-weight: 700;
             margin-bottom: 6px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            color: #f3f4f6;
         }
         .rating {
             color: #f5c518;
             font-size: 13px;
+            font-weight: 600;
             margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
         .btn-card {
-            background: #252934;
+            background: rgba(245, 197, 24, 0.1);
             color: #f5c518;
             text-align: center;
-            padding: 8px;
-            border-radius: 4px;
+            padding: 9px;
+            border-radius: 6px;
             font-size: 13px;
-            font-weight: bold;
-            border: 1px solid #f5c518;
+            font-weight: 700;
+            border: 1px solid rgba(245, 197, 24, 0.3);
             transition: 0.2s;
         }
         .movie-card:hover .btn-card {
             background: #f5c518;
             color: #000;
+            border-color: #f5c518;
         }
         footer {
             text-align: center;
-            padding: 25px;
-            background-color: #161920;
-            color: #777;
+            padding: 30px;
+            background-color: #14171d;
+            color: #6b7280;
             font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
     </style>
 </head>
@@ -232,7 +279,9 @@
         <div class="movie-grid">
             <!-- Movie 1 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight">
+                <div class="poster-wrapper">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 9.0 / 10</div>
@@ -244,7 +293,9 @@
 
             <!-- Movie 2 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://image.tmdb.org/t/p/w500/oYuLE1311o2RlogCScA32ioR3Ox.jpg" alt="Inception">
+                <div class="poster-wrapper">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w500/oYuLE1311o2RlogCScA32ioR3Ox.jpg" alt="Inception">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.8 / 10</div>
@@ -256,7 +307,9 @@
 
             <!-- Movie 3 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar">
+                <div class="poster-wrapper">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.7 / 10</div>
@@ -268,7 +321,9 @@
 
             <!-- Movie 4 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9MKo22MOG2.jpg" alt="Avengers">
+                <div class="poster-wrapper">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9MKo22MOG2.jpg" alt="Avengers">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.4 / 10</div>
@@ -280,7 +335,9 @@
 
             <!-- Movie 5 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://image.tmdb.org/t/p/w500/ty8T3v2R1A5L1O3323I2m9m8j3x.jpg" alt="Gladiator">
+                <div class="poster-wrapper">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w500/ty8T3v2R1A5L1O3323I2m9m8j3x.jpg" alt="Gladiator">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.5 / 10</div>
@@ -292,7 +349,9 @@
 
             <!-- Movie 6 -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
-                <img class="poster" src="https://image.tmdb.org/t/p/w500/1pdfLPoL3VFi8283vFiRSu9cr2x.jpg" alt="Dune">
+                <div class="poster-wrapper">
+                    <img class="poster" src="https://image.tmdb.org/t/p/w500/1pdfLPoL3VFi8283vFiRSu9cr2x.jpg" alt="Dune">
+                </div>
                 <div class="movie-info">
                     <div>
                         <div class="rating">★ 8.6 / 10</div>
