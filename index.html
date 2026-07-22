@@ -84,12 +84,12 @@
             justify-content: center;
             align-items: center;
         }
-        /* Hero Banner - JustWatch Cinematic Style */
+        /* Hero Banner */
         .hero {
             position: relative;
-            background: linear-gradient(180deg, rgba(11, 12, 15, 0.2) 0%, rgba(11, 12, 15, 0.95) 100%),
-                        linear-gradient(90deg, rgba(11, 12, 15, 0.98) 25%, rgba(11, 12, 15, 0.2) 100%),
-                        url('https://image.tmdb.org/t/p/original/fm6K8OfiA32SogupB212w69apzI.jpg') center 20%/cover no-repeat;
+            background: linear-gradient(180deg, rgba(11, 12, 15, 0.3) 0%, rgba(11, 12, 15, 0.95) 100%),
+                        linear-gradient(90deg, rgba(11, 12, 15, 0.95) 30%, rgba(11, 12, 15, 0.2) 100%),
+                        url('https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1600&q=80') center 30%/cover no-repeat;
             height: 420px;
             display: flex;
             align-items: center;
@@ -185,7 +185,7 @@
             transition: transform 0.4s ease;
         }
         .movie-card:hover .poster {
-            transform: scale(1.05);
+            transform: scale(1.08);
         }
         .movie-info {
             padding: 14px;
@@ -228,6 +228,30 @@
             background: #f5c518;
             color: #000;
             border-color: #f5c518;
+        }
+        /* See More Button Section */
+        .see-more-container {
+            text-align: center;
+            margin-top: 35px;
+        }
+        .btn-see-more {
+            display: inline-block;
+            background: #161920;
+            color: #f5c518;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border: 2px solid #f5c518;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        .btn-see-more:hover {
+            background: #f5c518;
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 197, 24, 0.4);
         }
         footer {
             text-align: center;
@@ -277,10 +301,10 @@
         <h2 class="section-title">Trending Movies</h2>
         
         <div class="movie-grid">
-            <!-- Movie 1 -->
+            <!-- Movie 1: The Dark Knight -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
                 <div class="poster-wrapper">
-                    <img class="poster" src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight">
+                    <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg" alt="The Dark Knight">
                 </div>
                 <div class="movie-info">
                     <div>
@@ -291,10 +315,10 @@
                 </div>
             </a>
 
-            <!-- Movie 2 -->
+            <!-- Movie 2: Inception -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
                 <div class="poster-wrapper">
-                    <img class="poster" src="https://image.tmdb.org/t/p/w500/oYuLE1311o2RlogCScA32ioR3Ox.jpg" alt="Inception">
+                    <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg" alt="Inception">
                 </div>
                 <div class="movie-info">
                     <div>
@@ -305,10 +329,10 @@
                 </div>
             </a>
 
-            <!-- Movie 3 -->
+            <!-- Movie 3: Interstellar -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
                 <div class="poster-wrapper">
-                    <img class="poster" src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar">
+                    <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg" alt="Interstellar">
                 </div>
                 <div class="movie-info">
                     <div>
@@ -319,10 +343,10 @@
                 </div>
             </a>
 
-            <!-- Movie 4 -->
+            <!-- Movie 4: Avengers Endgame -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
                 <div class="poster-wrapper">
-                    <img class="poster" src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9MKo22MOG2.jpg" alt="Avengers">
+                    <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg" alt="Avengers">
                 </div>
                 <div class="movie-info">
                     <div>
@@ -333,10 +357,10 @@
                 </div>
             </a>
 
-            <!-- Movie 5 -->
+            <!-- Movie 5: Gladiator -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
                 <div class="poster-wrapper">
-                    <img class="poster" src="https://image.tmdb.org/t/p/w500/ty8T3v2R1A5L1O3323I2m9m8j3x.jpg" alt="Gladiator">
+                    <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/f/fb/Gladiator_%282000_film_poster%29.png" alt="Gladiator">
                 </div>
                 <div class="movie-info">
                     <div>
@@ -347,10 +371,10 @@
                 </div>
             </a>
 
-            <!-- Movie 6 -->
+            <!-- Movie 6: Dune Part Two -->
             <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="movie-card">
                 <div class="poster-wrapper">
-                    <img class="poster" src="https://image.tmdb.org/t/p/w500/1pdfLPoL3VFi8283vFiRSu9cr2x.jpg" alt="Dune">
+                    <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg" alt="Dune">
                 </div>
                 <div class="movie-info">
                     <div>
@@ -360,6 +384,11 @@
                     <div class="btn-card">▶ Watch Movie</div>
                 </div>
             </a>
+        </div>
+
+        <!-- See More Button with Adsterra Link -->
+        <div class="see-more-container">
+            <a href="https://www.effectivecpmnetwork.com/c496baxf?key=d6dfc664e55d07fd674cc7895bf129aa" target="_blank" class="btn-see-more"> See More Movies ➔</a>
         </div>
     </div>
 
